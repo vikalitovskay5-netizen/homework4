@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Modern Login | Nexus Access</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at 10% 30%, #14142b, #1f1f36, #0c0c1a);
+            font-family: 'Montserrat', sans-serif;
+            padding: 1rem;
+        }
+
+        /* главный контейнер — стеклянный карточный стиль */
+        .container {
+            width: 440px;
+            max-width: 94%;
+            background: rgba(20, 20, 35, 0.6);
+            backdrop-filter: blur(15px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.05) inset;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.8rem 1.8rem;
+            transition: all 0.2s ease;
+        }
+
+        /* аватар с эффектом свечения */
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ffd6a5, #ffb347);
+            padding: 3px;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255,255,200,0.3);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            background: #2c2c3a;
+            display: block;
+        }
+
+        /* заголовок приветствия */
+        .greeting {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: rgba(255,255,245,0.1);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            margin-top: 5px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* форма */
+        .form-box {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 28px;
+            padding: 1.8rem 1.5rem;
+            margin: 1rem 0;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .form-box h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(125deg, #fff, #f0a1b3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 18px;
+            margin-bottom: 14px;
+            background: rgba(20, 20, 35, 0.8);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #f0f0f0;
+            outline: none;
+            transition: 0.2s;
+            text-align: left;
+            backdrop-filter: blur(3px);
+        }
+
+        input:focus {
+            border-color: #ff6a5c;
+            box-shadow: 0 0 12px rgba(255, 107, 92, 0.4);
+            background: rgba(25, 25, 45, 0.95);
+        }
+
+        input::placeholder {
+            color: rgba(210, 210, 240, 0.6);
+            font-weight: 400;
+            font-size: 0.85rem;
+        }
+
+        .checkboxes {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.8rem 0 1rem;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .checkboxes label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #d9d9ec;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .checkboxes input {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: #ff416c;
+        }
+
+        /* кнопка с анимацией */
+        button {
+            width: 100%;
+            margin-top: 8px;
+            padding: 12px;
+            border: none;
+            border-radius: 60px;
+            background: linear-gradient(95deg, #e68eb0, #ff416c);
+            color: white;
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 14px rgba(255, 65, 108, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(255, 65, 108, 0.5);
+            background: linear-gradient(95deg, #ff5a3a, #ff5279);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* нижний блок — полностью переосмыслен, с лого и соц. ссылками */
+        .bottom-box {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 2rem;
+            padding: 1.2rem 1rem;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,245,0.1);
+            transition: all 0.2s;
+        }
+
+        /* Логотип внизу */
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px dashed rgba(255,255,255,0.2);
+        }
+
+        .brand-icon {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #fff0b5, #ffb37c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .brand-text {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            background: linear-gradient(115deg, #ffffff, #eec0c6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .social-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.6rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icons a {
+            color: #e0e0f0;
+            background: rgba(255,255,255,0.08);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.25s;
+            text-decoration: none;
+            font-size: 1.2rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .social-icons a:hover {
+            background: #ff416c;
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 0 12px #ff416c;
+        }
+
+        .help-link {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #bcbce6;
+            text-decoration: none;
+            transition: 0.2s;
+            background: rgba(0,0,0,0.3);
+            padding: 6px 12px;
+            border-radius: 50px;
+        }
+
+        .help-link:hover {
+            color: white;
+            background: rgba(255,65,108,0.6);
+        }
+
+        /* дополнительный текст про "или войти через" */
+        .or-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+            margin: 0.6rem 0 0.4rem;
+        }
+
+        .or-divider span {
+            font-size: 0.65rem;
+            color: #aaaacb;
+            font-weight: 500;
+        }
+
+        .or-divider::before,
+        .or-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* адаптация */
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem 1.2rem;
+            }
+            .form-box {
+                padding: 1.2rem;
+            }
+            .social-icons a {
+                width: 32px;
+                height: 32px;
+                font-size: 1rem;
+            }
+            .brand-text {
+                font-size: 1rem;
+            }
+            button {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- АВАТАР + welcome-текст -->
+    <div class="avatar">
+        <img src="https://i.pinimg.com/736x/78/38/90/78389001198851233de6955169798655.jpg" alt="avatar">
+    </div>
+    <div class="greeting">
+        <i class="fas fa-crown" style="font-size: 0.7rem;"></i> WELCOME BACK <i class="fas fa-crown" style="font-size: 0.7rem;"></i>
+    </div>
+
+    <!-- ФОРМА -->
+    <div class="form-box">
+        <h2>Login</h2>
+
+        <input type="text" placeholder="Username or email" autocomplete="username">
+        <input type="password" placeholder="Password" autocomplete="current-password">
+
+        <div class="checkboxes">
+            <label><input type="checkbox"> Remember me</label>
+            <label><input type="checkbox"> Accept terms</label>
+        </div>
+
+        <button type="button">Sign In →</button>
+    </div>
+
+    <!-- НИЖНИЙ БЛОК - ЛОГО, СОЦСЕТИ, ДОП. ФУНКЦИИ -->
+    <div class="bottom-box">
+        
+        <!-- ЛОГОТИП + бренд -->
+        <div class="brand-logo">
+            <div class="brand-icon">
+                <i class="fas fa-gem"></i>
+            </div>
+            <div class="brand-text">
+                KONATA PORTAL
+            </div>
+            <div class="brand-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+        </div>
+
+        <!-- альтернативные способы входа с иконками -->
+        <div class="or-divider">
+            <span>or continue with</span>
+        </div>
+
+        <div class="social-section">
+            <div class="social-icons">
+                <a href="#" aria-label="Google"><i class="fab fa-google"></i></a>
+                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" aria-label="Apple"><i class="fab fa-apple"></i></a>
+                <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+            </div>
+            <a href="#" class="help-link"><i class="fas fa-question-circle"></i> Can't login?</a>
+        </div>
+
+        <!-- дополнительный микро-текст с условиями -->
+        <div style="display: flex; justify-content: center; gap: 18px; margin-top: 12px; font-size: 0.6rem; color: #9a9ac5;">
+            <a href="#" style="color: inherit; text-decoration: none;">Privacy</a>
+            <span>•</span>
+            <a href="#" style="color: inherit; text-decoration: none;">Terms</a>
+            <span>•</span>
+            <a href="#" style="color: inherit; text-decoration: none;">Support</a>
+        </div>
+    </div>
+
+    <!-- небольшая эстетическая тень (скрытая анимация при клике) -->
+</div>
+
+<!-- небольшой JavaScript для демонстрации интерактива (не обязательно для дизайна, но делает логин живым) -->
+<script>
+    // Просто оживляем кнопку: alert при попытке войти (демо)
+    const signBtn = document.querySelector('button');
+    const usernameField = document.querySelector('input[placeholder="Username or email"]');
+    const passwordField = document.querySelector('input[placeholder="Password"]');
+    const rememberCheck = document.querySelector('.checkboxes label:first-child input');
+    const termsCheck = document.querySelector('.checkboxes label:last-child input');
+
+    signBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const username = usernameField.value.trim();
+        const password = passwordField.value.trim();
+        
+        if (!username || !password) {
+            alert("⚠️ Please fill in both username and password fields.");
+            return;
+        }
+        
+        if (!termsCheck.checked) {
+            alert("📜 Please accept the Terms & Conditions to continue.");
+            return;
+        }
+        
+        let message = `✨ Welcome, ${username}! ✨\n`;
+        if (rememberCheck.checked) message += "🔐 Session will be remembered.\n";
+        else message += "⏳ Session is temporary.\n";
+        message += "🎉 (Demo mode — secure authentication flow)";
+        
+        alert(message);
+        // В реальном проекте здесь был бы запрос к серверу.
+    });
+    
+    // Небольшая подсказка для интерактива: эффект при фокусе на инпутах уже через CSS
+    // Добавим дефолтное автодополнение чисто для демо
+    console.log("✨ Modern login ready — bottom box now includes brand logo & social auth");
+</script>
+
+</body>
+</html>
